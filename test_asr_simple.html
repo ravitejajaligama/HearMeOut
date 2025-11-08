@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple ASR Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        button.stop {
+            background: #f44336;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            min-height: 100px;
+            border: 1px solid #ddd;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+        .log {
+            font-family: monospace;
+            font-size: 12px;
+            margin: 5px 0;
+            padding: 5px;
+            background: white;
+            border-left: 3px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔊 Web Speech API Test</h1>
+        
+        <div id="status"></div>
+        
+        <div>
+            <button id="startBtn">Start Recognition</button>
+            <button id="stopBtn" class="stop" disabled>Stop Recognition</button>
+        </div>
+        
+        <div id="output">
+            <p><strong>Output:</strong></p>
+            <p id="transcript">Click "Start Recognition" and speak...</p>
+        </div>
+        
+        <div id="logs">
+            <p><strong>Logs:</strong></p>
+        </div>
+    </div>
+
+    <script>
+        const statusDiv = document.getElementById('status');
+        const outputDiv = document.getElementById('transcript');
+        const logsDiv = document.getElementById('logs');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        
+        let recognition;
+        let isRunning = false;
+        
+        function log(message, type = 'info') {
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log';
+            logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logsDiv.appendChild(logEntry);
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+            console.log(message);
+        }
+        
+        function setStatus(message, type) {
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+        
+        // Check browser support
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        
+        if (!SpeechRecognition) {
+            setStatus('❌ Web Speech API not supported in this browser', 'error');
+            startBtn.disabled = true;
+            log('Web Speech API not available', 'error');
+        } else {
+            setStatus('✓ Web Speech API supported', 'success');
+            log('Web Speech API detected');
+            
+            recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+            recognition.maxAlternatives = 1;
+            
+            recognition.onstart = () => {
+                log('✓ Speech recognition started');
+                setStatus('✓ Listening... Speak now!', 'success');
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+                isRunning = true;
+            };
+            
+            recognition.onresult = (event) => {
+                log('Results received: ' + event.results.length + ' results');
+                let interimTranscript = '';
+                let finalTranscript = '';
+                
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += transcript;
+                    } else {
+                        interimTranscript += transcript;
+                    }
+                }
+                
+                const displayText = finalTranscript || interimTranscript;
+                if (displayText) {
+                    log(`Transcribed: "${displayText}" ${finalTranscript ? '(FINAL)' : '(interim)'}`);
+                    outputDiv.textContent = displayText;
+                    outputDiv.style.fontWeight = finalTranscript ? 'normal' : 'bold';
+                }
+            };
+            
+            recognition.onerror = (event) => {
+                log(`Error: ${event.error}`, 'error');
+                setStatus(`❌ Error: ${event.error}`, 'error');
+                
+                if (event.error === 'not-allowed') {
+                    log('Microphone permission denied', 'error');
+                } else if (event.error === 'no-speech') {
+                    log('No speech detected', 'info');
+                } else if (event.error === 'network') {
+                    log('Network error', 'error');
+                }
+            };
+            
+            recognition.onend = () => {
+                log('Speech recognition ended');
+                
+                if (isRunning) {
+                    log('Auto-restarting...');
+                    setTimeout(() => {
+                        if (isRunning) {
+                            try {
+                                recognition.start();
+                                log('✓ Restarted successfully');
+                            } catch (error) {
+                                log('Restart failed: ' + error.message, 'error');
+                                isRunning = false;
+                                startBtn.disabled = false;
+                                stopBtn.disabled = true;
+                                setStatus('❌ Recognition stopped', 'error');
+                            }
+                        }
+                    }, 100);
+                } else {
+                    setStatus('Stopped', 'info');
+                    startBtn.disabled = false;
+                    stopBtn.disabled = true;
+                }
+            };
+        }
+        
+        startBtn.addEventListener('click', () => {
+            if (recognition) {
+                try {
+                    recognition.start();
+                    log('Starting recognition...');
+                } catch (error) {
+                    log('Failed to start: ' + error.message, 'error');
+                }
+            }
+        });
+        
+        stopBtn.addEventListener('click', () => {
+            if (recognition && isRunning) {
+                isRunning = false;
+                recognition.stop();
+                log('Stopping recognition...');
+            }
+        });
+    </script>
+</body>
+</html>
+

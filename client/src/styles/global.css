@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    --primary: 210 90% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 180 65% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 30% 92%;
+    --muted-foreground: 215 15% 50%;
+
+    --accent: 15 85% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 25% 88%;
+    --input: 210 25% 88%;
+    --ring: 210 90% 32%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens for HearMeOut */
+    --hero-gradient: linear-gradient(135deg, hsl(210 90% 32%) 0%, hsl(180 65% 45%) 100%);
+    --card-shadow: 0 10px 40px -10px hsl(210 90% 32% / 0.15);
+    --card-hover-shadow: 0 20px 60px -10px hsl(210 90% 32% / 0.25);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Existing custom variables */
+    --font-size-base: 1rem;
+    --contrast-mode: normal;
+  }
+
+  .dark {
+    --background: 215 30% 10%;
+    --foreground: 210 40% 98%;
+
+    --card: 215 25% 14%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 215 25% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 85% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 180 60% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 215 20% 20%;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 15 80% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 25%;
+    --input: 215 20% 25%;
+    --ring: 210 85% 55%;
+
+    --hero-gradient: linear-gradient(135deg, hsl(210 85% 55%) 0%, hsl(180 60% 50%) 100%);
+    --card-shadow: 0 10px 40px -10px hsl(210 85% 55% / 0.2);
+    --card-hover-shadow: 0 20px 60px -10px hsl(210 85% 55% / 0.3);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: var(--font-size-base);
+  }
+
+  /* High contrast mode */
+  body[data-contrast='high'] {
+    @apply bg-white text-black;
+  }
+
+  body[data-contrast='high'] .text-gray-600 {
+    @apply text-black;
+  }
+
+  body[data-contrast='high'] .bg-gray-100 {
+    @apply bg-white border-2 border-black;
+  }
+
+  /* Font size adjustments */
+  body[data-font-size='small'] {
+    --font-size-base: 0.875rem;
+  }
+
+  body[data-font-size='large'] {
+    --font-size-base: 1.25rem;
+  }
+
+  /* Focus visible for keyboard navigation */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2;
+  }
+
+  /* Skip link for accessibility */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary-600 focus:text-white focus:rounded-lg focus:no-underline;
+  }
+}
+
+@layer components {
+  /* Custom card styles */
+  .card {
+    @apply bg-white rounded-2xl shadow-neumorphic p-6;
+  }
+
+  /* Button base styles */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800;
+  }
+
+  .btn-secondary {
+    @apply btn bg-gray-100 text-gray-900 hover:bg-gray-200 active:bg-gray-300;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 active:bg-red-800;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-gray-700 hover:bg-gray-100 active:bg-gray-200;
+  }
+
+  /* Input base styles */
+  .input {
+    @apply w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 placeholder-gray-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500 focus:outline-none disabled:bg-gray-100 disabled:cursor-not-allowed;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded;
+  }
+}
+
+@layer utilities {
+  /* Screen reader only */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .not-sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  /* Neumorphic utility */
+  .shadow-neumorphic {
+    box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+  }
+
+  .shadow-neumorphic-inset {
+    box-shadow: inset 8px 8px 16px #d1d9e6, inset -8px -8px 16px #ffffff;
+  }
+}
+
+/* Caption styles for different sizes and positions */
+.caption-overlay {
+  @apply absolute left-0 right-0 px-4 py-2 bg-black/75 text-white text-center rounded-b-lg;
+}
+
+.caption-overlay.top {
+  @apply top-0 rounded-t-none rounded-b-lg;
+}
+
+.caption-overlay.bottom {
+  @apply bottom-0 rounded-b-none rounded-t-lg;
+}
+
+.caption-overlay.inline {
+  @apply relative bg-transparent text-gray-900 px-0;
+}
+
+.caption-small {
+  @apply text-sm;
+}
+
+.caption-medium {
+  @apply text-base;
+}
+
+.caption-large {
+  @apply text-lg;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+

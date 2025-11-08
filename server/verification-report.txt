@@ -1,0 +1,561 @@
+﻿
+> hearmeout-server@0.1.0 verify
+> jest --runInBand --testPathPattern=tests/.*verify.test.ts
+
+node.exe : (node:2968) [DEP0040] DeprecationWarning: The `punycode` module is 
+deprecated. Please use a userland alternative instead.
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:2968) [DE...native instead. 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:2968) [MONGOOSE] Warning: Duplicate schema index on {"meetingId":1} 
+found. This is often due to declaring an index using both "index: true" and 
+"schema.index()". Please remove the duplicate index definition.
+  console.log
+    2025-10-31T14:31:04.691Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:04.926Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:05.080Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:05.137Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:05.268Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:05.394Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:05.420Z - POST /meetings/KJdEo8U1YJ/join
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:05.457Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:05.588Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:05.718Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:05.739Z - POST /meetings/b3WLpOBwxg/join
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:05.767Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:05.877Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:05.986Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.003Z - POST /meetings/ZiVEVsd0Z0/join
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.020Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.128Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.233Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.250Z - POST /meetings/kUR34AE2Iu/join
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.265Z - POST /meetings/kUR34AE2Iu/join
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.281Z - POST /meetings/kUR34AE2Iu/join
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.296Z - GET /meetings/kUR34AE2Iu/participants
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.320Z - POST /meetings/kUR34AE2Iu/controls
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.337Z - GET /meetings/kUR34AE2Iu/participants
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.354Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.455Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.560Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.575Z - POST /meetings/R4hW4xF5Jp/join
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.598Z - POST /meetings/R4hW4xF5Jp/controls
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.618Z - POST /meetings/R4hW4xF5Jp/controls
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.630Z - POST /meetings/R4hW4xF5Jp/controls
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.651Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.770Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.893Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.915Z - POST /meetings/580iSNezRG/join
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.932Z - POST /meetings/580iSNezRG/controls
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.955Z - POST /meetings/580iSNezRG/join
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:06.970Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:07.085Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:07.190Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:07.207Z - POST /meetings/YcJz4km7Vx/join
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:07.221Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:07.323Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:07.426Z - GET /health
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:07.440Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:07.541Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:07.648Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:07.661Z - POST /meetings/PFy7kyt8UT/join
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:07.674Z - POST /meetings/PFy7kyt8UT/join
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:07.688Z - GET /meetings/PFy7kyt8UT/status
+
+      at src/app.ts:29:13
+
+PASS tests/meetings.verify.test.ts (11.792 s)
+  Meeting Management Verification Tests
+    create-meeting
+      ÔêÜ should create a meeting and return meetingId with host in 
+participants (483 ms)
+    join-public-by-link
+      ÔêÜ should allow guest to join public meeting without token (321 ms)
+    join-private-with-invite
+      ÔêÜ should allow guest to join private meeting with valid join token 
+(310 ms)
+    join-private-without-token-fails
+      ÔêÜ should reject join attempt to private meeting without token (253 ms)
+    participants-list-updates
+      ÔêÜ should return all joined participants with correct muted states (334 
+ms)
+    controls-mute-unmute
+      ÔêÜ should allow host to mute participant and prevent participant from 
+muting others (296 ms)
+    end-meeting
+      ÔêÜ should end meeting and reject subsequent joins (320 ms)
+    join-token-expiry
+      ÔêÜ should reject expired join token (251 ms)
+    health-check
+      ÔêÜ should return health status with DB and sockets info (218 ms)
+    meeting-status-endpoint
+      ÔêÜ should return meeting runtime status (264 ms)
+
+(node:2968) [MONGOOSE] Warning: Duplicate schema index on {"meetingId":1} 
+found. This is often due to declaring an index using both "index: true" and 
+"schema.index()". Please remove the duplicate index definition.
+  console.log
+    2025-10-31T14:31:09.315Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:09.457Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:09.576Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    Socket connected: host to meeting Jge1BGoxy6
+
+      at Namespace.<anonymous> (src/sockets/signaling.ts:87:13)
+
+  console.log
+    Socket disconnected: host from meeting Jge1BGoxy6, reason: client namespace disconnect
+
+      at Socket.<anonymous> (src/sockets/signaling.ts:175:15)
+
+  console.log
+    2025-10-31T14:31:09.656Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:09.791Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:09.907Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.error
+    Socket authentication error: Error: Invalid join token
+        at verifyJoinToken (C:\Users\hp\OneDrive\Documents\Desktop\HearMeOut\server\src\utils\joinToken.ts:53:13)
+        at Array.<anonymous> (C:\Users\hp\OneDrive\Documents\Desktop\HearMeOut\server\src\sockets\signaling.ts:55:56)
+        at run (C:\Users\hp\OneDrive\Documents\Desktop\HearMeOut\server\node_modules\socket.io\dist\namespace.js:130:19)
+        at Namespace.run (C:\Users\hp\OneDrive\Documents\Desktop\HearMeOut\server\node_modules\socket.io\dist\namespace.js:141:9)
+        at Namespace._add (C:\Users\hp\OneDrive\Documents\Desktop\HearMeOut\server\node_modules\socket.io\dist\namespace.js:218:14)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+    [0m [90m 76 |[39m       next()[33m;[39m
+     [90m 77 |[39m     } [36mcatch[39m (error[33m:[39m any) {
+    [31m[1m>[22m[39m[90m 78 |[39m       console[33m.[39merror([32m'Socket authentication error:'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 79 |[39m       next([36mnew[39m [33mError[39m([32m'Invalid peer join token'[39m))[33m;[39m
+     [90m 80 |[39m     }
+     [90m 81 |[39m   })[33m;[39m[0m
+
+      at Array.<anonymous> (src/sockets/signaling.ts:78:15)
+      at run (node_modules/socket.io/dist/namespace.js:130:19)
+      at Namespace.run (node_modules/socket.io/dist/namespace.js:141:9)
+      at Namespace._add (node_modules/socket.io/dist/namespace.js:218:14)
+
+  console.log
+    2025-10-31T14:31:09.949Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:10.056Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:10.166Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:10.189Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:10.297Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:10.401Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    Socket connected: host to meeting a1ec1Ecs4F
+
+      at Namespace.<anonymous> (src/sockets/signaling.ts:87:13)
+
+  console.log
+    Socket disconnected: host from meeting a1ec1Ecs4F, reason: client namespace disconnect
+
+      at Socket.<anonymous> (src/sockets/signaling.ts:175:15)
+
+  console.log
+    2025-10-31T14:31:10.433Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:10.533Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:10.635Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    Socket connected: host to meeting O5MUwtAo0w
+
+      at Namespace.<anonymous> (src/sockets/signaling.ts:87:13)
+
+  console.log
+    Socket connected: participant to meeting O5MUwtAo0w
+
+      at Namespace.<anonymous> (src/sockets/signaling.ts:87:13)
+
+  console.log
+    Socket disconnected: host from meeting O5MUwtAo0w, reason: client namespace disconnect
+
+      at Socket.<anonymous> (src/sockets/signaling.ts:175:15)
+
+  console.log
+    Socket disconnected: participant from meeting O5MUwtAo0w, reason: client namespace disconnect
+
+      at Socket.<anonymous> (src/sockets/signaling.ts:175:15)
+
+  console.log
+    2025-10-31T14:31:10.682Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:10.786Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:10.891Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    Socket connected: host to meeting L4Gy6Jet3I
+
+      at Namespace.<anonymous> (src/sockets/signaling.ts:87:13)
+
+  console.log
+    Socket connected: participant to meeting L4Gy6Jet3I
+
+      at Namespace.<anonymous> (src/sockets/signaling.ts:87:13)
+
+  console.log
+    Socket disconnected: host from meeting L4Gy6Jet3I, reason: client namespace disconnect
+
+      at Socket.<anonymous> (src/sockets/signaling.ts:175:15)
+
+  console.log
+    Socket disconnected: participant from meeting L4Gy6Jet3I, reason: client namespace disconnect
+
+      at Socket.<anonymous> (src/sockets/signaling.ts:175:15)
+
+  console.log
+    2025-10-31T14:31:10.936Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:11.045Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:11.156Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    Socket connected: host to meeting GweqtvyC35
+
+      at Namespace.<anonymous> (src/sockets/signaling.ts:87:13)
+
+  console.log
+    Socket connected: participant to meeting GweqtvyC35
+
+      at Namespace.<anonymous> (src/sockets/signaling.ts:87:13)
+
+  console.log
+    Socket disconnected: host from meeting GweqtvyC35, reason: client namespace disconnect
+
+      at Socket.<anonymous> (src/sockets/signaling.ts:175:15)
+
+  console.log
+    Socket disconnected: participant from meeting GweqtvyC35, reason: client namespace disconnect
+
+      at Socket.<anonymous> (src/sockets/signaling.ts:175:15)
+
+  console.log
+    2025-10-31T14:31:11.203Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:11.307Z - POST /auth/register
+
+      at src/app.ts:29:13
+
+  console.log
+    2025-10-31T14:31:11.471Z - POST /meetings/create
+
+      at src/app.ts:29:13
+
+  console.log
+    Socket connected: host to meeting TEDs4ecF0V
+
+      at Namespace.<anonymous> (src/sockets/signaling.ts:87:13)
+
+  console.log
+    Socket connected: participant to meeting TEDs4ecF0V
+
+      at Namespace.<anonymous> (src/sockets/signaling.ts:87:13)
+
+  console.log
+    Socket disconnected: host from meeting TEDs4ecF0V, reason: client namespace disconnect
+
+      at Socket.<anonymous> (src/sockets/signaling.ts:175:15)
+
+  console.log
+    Socket disconnected: participant from meeting TEDs4ecF0V, reason: client namespace disconnect
+
+      at Socket.<anonymous> (src/sockets/signaling.ts:175:15)
+
+PASS tests/sockets.verify.test.ts
+  Socket.IO Signaling Verification Tests
+    socket-connection-with-token
+      ÔêÜ should accept socket connection with valid peer join token (392 ms)
+      ÔêÜ should reject socket connection with invalid token (293 ms)
+      ÔêÜ should reject socket connection without token (241 ms)
+    socket-room-joining
+      ÔêÜ should place connected sockets in meeting room (242 ms)
+    signal-relay
+      ÔêÜ should relay signal:offer from client A to client B (246 ms)
+      ÔêÜ should relay signal:answer from client B to client A (257 ms)
+      ÔêÜ should relay signal:ice candidate from client A to client B (268 ms)
+    participant-notifications
+      ÔêÜ should notify when participant joins (349 ms)
+
+Test Suites: 2 passed, 2 total
+Tests:       18 passed, 18 total
+Snapshots:   0 total
+Time:        16.316 s, estimated 20 s
+Ran all test suites matching /tests\\.*verify.test.ts/i.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect 
+async operations that kept running after all tests finished?

@@ -1,0 +1,14 @@
+
+> hearmeout-client@0.1.0 dev
+> vite
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+  VITE v5.4.21  ready in 162 ms
+
+  ➜  Local:   https://localhost:5173/
+  ➜  Network: https://10.70.46.251:5173/
+(node:31604) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/ajay/Downloads/Final_project/Final_with_4peers/HearMeOut%20_reference/client/postcss.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/ajay/Downloads/Final_project/Final_with_4peers/HearMeOut _reference/client/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

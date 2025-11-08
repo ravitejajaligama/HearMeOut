@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: ["main", "dev"]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Install client deps
+        run: |
+          cd client
+          npm ci
+      - name: Install server deps
+        run: |
+          cd server
+          npm ci
+      - name: Lint client
+        run: |
+          cd client
+          npm run lint
+      - name: Lint server
+        run: |
+          cd server
+          npm run lint
