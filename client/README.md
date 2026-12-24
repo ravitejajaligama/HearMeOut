@@ -7,7 +7,7 @@ A modern, accessible video conferencing client built with React, TypeScript, and
 ### Prerequisites
 
 - Node.js 18+ and npm/yarn
-- Backend server running on port 5000 (or configure `VITE_API_URL`)
+- Backend server running on port 4000 (or configure `VITE_API_URL`)
 
 ### Installation
 
