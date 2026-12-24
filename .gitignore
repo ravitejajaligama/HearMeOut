@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+build/
+dist/
+coverage/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+certs/
+
+# Logs and process files
+logs/
+*.log
+*.pid
+
+# Python
+venv/
+__pycache__/
+
+# Editor and OS
+.idea/
+.DS_Store
